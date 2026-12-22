@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>VI Graduates — Campus 3D</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <!-- 3D Three.js Canvas -->
+  <div id="game-canvas-wrap"></div>
+
+  <!-- 1. Tap to Start Screen (unlocks video & audio playback cleanly) -->
+  <section id="tap-start-screen" class="screen-overlay">
+    <div class="brand-badge">4-Year Story · 3D College Adventure</div>
+    <h1 class="hero-title">VI Graduates</h1>
+    <p class="hero-subtitle">
+      Play Years 1–4 across all 17 campus locations. Delay then rush, phone distraction, friendships, love, the Year 3 storm, placements &amp; graduation.
+    </p>
+    <button id="btn-tap-start" class="btn btn-primary" type="button">Tap to Start</button>
+    <p class="tap-note">By Pegan Kanish P &amp; Krishnan S · Three.js v0.170.0 · Relative paths</p>
+  </section>
+
+  <!-- 2. Sequential Intro Video Player -->
+  <section id="intro-screen" class="screen-overlay hidden">
+    <video id="intro-video" playsinline preload="auto"></video>
+    <div class="intro-hud">
+      <div class="intro-meta">
+        <span id="intro-step" class="intro-step">Intro 1 / 2</span>
+        <span id="intro-title" class="intro-title">VI Graduates</span>
+      </div>
+      <div class="intro-controls">
+        <button id="btn-intro-mute" class="btn btn-secondary" type="button">Mute</button>
+        <button id="btn-intro-skip" class="btn btn-primary" type="button">Skip Intro</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Main Title / Menu Screen -->
+  <section id="title-screen" class="screen-overlay hidden">
+    <div class="title-card">
+      <h1>VI Graduates</h1>
+      <p class="title-tagline">Full 4-Year Story · Mathi (Y1) &amp; Prink (Y2–Y4)</p>
+      <div class="title-actions">
+        <button id="btn-continue" class="btn btn-primary" type="button" disabled>Continue (No Save Yet)</button>
+        <button id="btn-new-game" class="btn btn-solid-light" type="button">New Game</button>
+        <button id="btn-replay-intro" class="btn btn-solid-light" type="button">Replay Intro Videos</button>
+      </div>
+      <div id="title-save-info" class="title-save-info">Checking localStorage…</div>
+      <p class="title-credits">Created by Pegan Kanish P &amp; Krishnan S · Original UI</p>
+    </div>
+  </section>
+
+  <!-- 4. In-Game HUD -->
+  <div id="hud" class="hidden">
+    <!-- Top-Left: 5 Student Meters -->
+    <aside class="meters-panel interactive" aria-label="Student Meters">
+      <div class="meters-header">
+        <span class="meters-brand">VI Graduates</span>
+        <span id="hud-char-badge" class="meters-badge">Y1 · Mathi</span>
+      </div>
+      <div class="meter-row">
+        <span class="meter-label">CGPA</span>
+        <div class="meter-track"><div id="meter-cgpa-bar" class="meter-fill meter-cgpa" style="width:82%"></div></div>
+        <span id="meter-cgpa-val" class="meter-val">8.2</span>
+      </div>
+      <div class="meter-row">
+        <span class="meter-label">Friends</span>
+        <div class="meter-track"><div id="meter-friendship-bar" class="meter-fill meter-friendship" style="width:45%"></div></div>
+        <span id="meter-friendship-val" class="meter-val">45</span>
+      </div>
+      <div class="meter-row">
+        <span class="meter-label">Love</span>
+        <div class="meter-track"><div id="meter-love-bar" class="meter-fill meter-love" style="width:20%"></div></div>
+        <span id="meter-love-val" class="meter-val">20</span>
+      </div>
+      <div class="meter-row">
+        <span class="meter-label">Energy</span>
+        <div class="meter-track"><div id="meter-energy-bar" class="meter-fill meter-energy" style="width:85%"></div></div>
+        <span id="meter-energy-val" class="meter-val">85</span>
+      </div>
+      <div class="meter-row">
+        <span class="meter-label">Attend.</span>
+        <div class="meter-track"><div id="meter-attendance-bar" class="meter-fill meter-attendance" style="width:90%"></div></div>
+        <span id="meter-attendance-val" class="meter-val">90%</span>
+      </div>
+    </aside>
+
+    <!-- Active Story Mission Tracker Card -->
+    <aside id="mission-card" class="mission-card interactive" aria-label="Active Mission">
+      <div class="mission-card-top">
+        <span id="mission-tier-badge" class="mission-tier easy">EASY</span>
+        <span id="mission-year-label" class="mission-year">Year 1</span>
+      </div>
+      <div id="mission-title" class="mission-title">Find Classroom</div>
+      <div id="mission-desc" class="mission-desc">Report to Science &amp; Humanities (ID 3).</div>
+      <div class="mission-meta-row">
+        <span id="mission-dist">ID 3 · 0m</span>
+        <span id="mission-backlog-badge" class="backlog-badge hidden">Backlog: 0</span>
+      </div>
+    </aside>
+
+    <!-- Top-Center: Clock, Zone & Active Mission Timer -->
+    <div class="top-center-stack">
+      <div class="clock-pill">
+        <span id="clock-day" class="clock-day">Day 1</span>
+        <span class="clock-sep"></span>
+        <span id="clock-time" class="clock-time">08:30 AM</span>
+      </div>
+      <div id="zone-pill" class="zone-pill">1. Main Gate</div>
+      <div id="timer-pill" class="timer-pill hidden">
+        <span id="timer-label">Demo Timer</span>
+        <span id="timer-value">00:15</span>
+      </div>
+    </div>
+
+    <!-- Top-Right: Minimap & Action Chips -->
+    <div class="top-right-stack">
+      <div id="minimap-card" class="minimap-card interactive" title="Click to open full campus map">
+        <canvas id="minimap-canvas" width="260" height="260"></canvas>
+        <div class="minimap-caption">
+          <span>Campus Map</span>
+          <span>17 IDs</span>
+        </div>
+      </div>
+      <div class="hud-icon-row">
+        <button id="btn-phone" class="hud-chip-btn" type="button">
+          Phone <span style="opacity:.6">(M)</span>
+          <span id="phone-unread-badge" class="unread-badge hidden">2</span>
+        </button>
+        <button id="btn-pause" class="hud-chip-btn" type="button">
+          Pause <span style="opacity:.6">(Esc)</span>
+        </button>
+      </div>
+      <div id="fps-counter" class="fps-badge interactive" title="Live FPS · Render info">-- FPS</div>
+    </div>
+
+    <!-- Context Interact Prompt -->
+    <button id="interact-prompt" class="interact-prompt hidden" type="button">
+      <span class="key-cap">E</span>
+      <span id="interact-label">Interact</span>
+    </button>
+
+    <!-- Desktop Controls Hint -->
+    <div class="controls-hint">
+      WASD / Arrows Move · Shift Sprint · Drag / Q-R Camera · E Interact · M Phone · Esc Pause
+    </div>
+  </div>
+
+  <!-- Touch Controls (shown on touch devices or toggled via Pause menu) -->
+  <div id="touch-controls" class="hidden">
+    <div id="joystick-zone" class="joystick-zone">
+      <div id="joystick-knob" class="joystick-knob"></div>
+    </div>
+    <div class="touch-actions">
+      <button id="btn-touch-sprint" class="touch-btn" type="button">RUN</button>
+      <button id="btn-touch-interact" class="touch-btn accent" type="button">USE</button>
+    </div>
+  </div>
+
+  <!-- Dialogue Box (2-4 reply choices) -->
+  <section id="dialogue-overlay" class="hidden" aria-live="polite">
+    <div class="dialogue-top">
+      <img id="dialogue-portrait" class="dialogue-portrait" src="./assets/portraits/ajitha.png" alt="Speaker portrait">
+      <div class="dialogue-meta">
+        <div id="dialogue-speaker" class="dialogue-speaker">Ajitha</div>
+        <div id="dialogue-role" class="dialogue-role">Campus Guide</div>
+        <p id="dialogue-text" class="dialogue-text"></p>
+      </div>
+    </div>
+    <div id="dialogue-choices" class="dialogue-choices"></div>
+  </section>
+
+  <!-- Smartphone Drawer -->
+  <aside id="phone-modal" class="hidden" aria-label="Campus Phone">
+    <div class="phone-status-bar">
+      <span id="phone-clock">08:30</span>
+      <span>VI Net · 5G</span>
+      <span id="phone-battery">85%</span>
+    </div>
+    <div class="phone-header">
+      <h3>Campus Phone</h3>
+      <button id="btn-phone-close" class="phone-close" type="button" aria-label="Close phone">×</button>
+    </div>
+    <div class="phone-tabs">
+      <button id="phone-tab-messages" class="phone-tab active" type="button">Messages</button>
+      <button id="phone-tab-tasks" class="phone-tab" type="button">Tasks</button>
+      <button id="phone-tab-status" class="phone-tab" type="button">Status</button>
+    </div>
+    <div id="phone-body" class="phone-body"></div>
+  </aside>
+
+  <!-- Pause Menu -->
+  <div id="pause-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h2>Game Paused</h2>
+      <p class="modal-sub">VI Graduates · LocalStorage saves preserve position, checkpoint, clock, meters, phone messages &amp; dialogue choices.</p>
+      <div class="pause-grid">
+        <button id="btn-resume" class="btn btn-primary" type="button">Resume Campus</button>
+        <button id="btn-save-game" class="btn btn-solid-light" type="button">Save Game Now</button>
+        <button id="btn-load-game" class="btn btn-solid-light" type="button">Load Last Save</button>
+        <button id="btn-demo-timer" class="btn btn-solid-light" type="button">Preview 15s Demo Timer</button>
+        <button id="btn-toggle-guidance" class="btn btn-solid-light" type="button">Objective Guidance: ON</button>
+        <button id="btn-toggle-graphics" class="btn btn-solid-light" type="button">Graphics: HIGH</button>
+        <button id="btn-toggle-touch" class="btn btn-solid-light" type="button">Touch Controls: AUTO</button>
+        <div class="year-jump-row">
+          <button id="btn-jump-y1" class="btn btn-solid-light year-btn" type="button">Y1</button>
+          <button id="btn-jump-y2" class="btn btn-solid-light year-btn" type="button">Y2</button>
+          <button id="btn-jump-y3" class="btn btn-solid-light year-btn" type="button">Y3</button>
+          <button id="btn-jump-y4" class="btn btn-solid-light year-btn" type="button">Y4</button>
+        </div>
+        <button id="btn-quit-title" class="btn btn-danger" type="button">Quit to Title</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Graduation Day Ending Summary Modal -->
+  <div id="ending-modal" class="modal-backdrop hidden">
+    <div class="modal-card wide" style="text-align:center;">
+      <div class="brand-badge" style="background:rgba(223,156,34,.18);color:#b06a0d;border-color:rgba(223,156,34,.45);">Graduation Day · All Six Reunite</div>
+      <h2>Congratulations, VI Graduates!</h2>
+      <p class="modal-sub">Mathi introduces Prink to her parents, with his parents beside him. Four years of choices, friendships, and resilience complete.</p>
+      <div id="ending-cast-row" class="ending-cast-row"></div>
+      <div id="ending-stats-grid" class="ending-stats-grid"></div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px;">
+        <button id="btn-ending-replay-scene" class="btn btn-solid-light" type="button">Replay Graduation Video</button>
+        <button id="btn-ending-freeroam" class="btn btn-solid-light" type="button">Free Roam Campus</button>
+        <button id="btn-ending-newgame" class="btn btn-primary" type="button">Play Again (New Game)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Campus Map Modal -->
+  <div id="fullmap-modal" class="modal-backdrop hidden">
+    <div class="modal-card wide">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <h2>VI Graduates — Campus Map (17 Locations)</h2>
+          <p class="modal-sub" style="margin-bottom:0;">Blue Dot = You · Red Pin = Active Goal · Blue Route = Walkable Path · Teal Dots = Save Points (CP01–05)</p>
+        </div>
+        <button id="btn-close-fullmap" class="btn btn-solid-light" type="button">Close</button>
+      </div>
+      <div class="full-map-layout">
+        <canvas id="fullmap-canvas" width="640" height="640"></canvas>
+        <div id="map-legend" class="map-legend"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-Blocking Timer Timeout / Retry Modal -->
+  <div id="timeout-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h2>Time's Up!</h2>
+      <p id="timeout-msg" class="modal-sub">Timers never block story progress.</p>
+      <div style="display:flex;gap:10px;">
+        <button id="btn-timeout-retry" class="btn btn-primary" style="flex:1" type="button">Retry Timer</button>
+        <button id="btn-timeout-dismiss" class="btn btn-solid-light" style="flex:1" type="button">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-container"></div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
