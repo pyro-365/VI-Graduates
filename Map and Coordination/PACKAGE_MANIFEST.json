@@ -1,0 +1,11 @@
+{
+  "package": "VI Graduates Game Design Package",
+  "version": "0.2 title update",
+  "note": "Generated maps are visual references; coordinates are provisional planning estimates.",
+  "folders": [
+    "01_Maps_and_Blueprints",
+    "02_Design_Documents",
+    "03_Game_Data"
+  ],
+  "game_title": "VI Graduates"
+}

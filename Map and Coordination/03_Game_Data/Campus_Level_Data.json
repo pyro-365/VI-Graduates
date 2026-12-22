@@ -1,0 +1,354 @@
+{
+  "project": "VI Graduates",
+  "version": "0.1 concept",
+  "units": "metres",
+  "coordinate_system": {
+    "origin": "Main gate centre (ID 1)",
+    "x_axis": "East positive; west negative",
+    "z_axis": "North positive; south negative",
+    "y_axis": "Vertical elevation; ground level 0",
+    "warning": "Approximate planning coordinates, not surveyed measurements."
+  },
+  "locations": [
+    {
+      "id": 1,
+      "name": "Main gate and security",
+      "role": "Entry / player spawn",
+      "position_m": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "visual_assets": "Gate, security cabin, barrier, pedestrian crossing"
+    },
+    {
+      "id": 2,
+      "name": "Administration and clock tower",
+      "role": "Central landmark / story hub",
+      "position_m": {
+        "x": 0,
+        "y": 0,
+        "z": 70
+      },
+      "visual_assets": "Clock tower, reception, offices, central plaza"
+    },
+    {
+      "id": 3,
+      "name": "Science and Humanities",
+      "role": "Academic block",
+      "position_m": {
+        "x": -105,
+        "y": 0,
+        "z": 35
+      },
+      "visual_assets": "Classrooms, lecture hall, science lab props"
+    },
+    {
+      "id": 4,
+      "name": "Library",
+      "role": "Study / clue location",
+      "position_m": {
+        "x": -105,
+        "y": 0,
+        "z": 75
+      },
+      "visual_assets": "Bookshelves, reading desks, notice board, archive"
+    },
+    {
+      "id": 5,
+      "name": "Civil Engineering",
+      "role": "Academic / practical mission",
+      "position_m": {
+        "x": -105,
+        "y": 0,
+        "z": 115
+      },
+      "visual_assets": "Survey tripod, civil models, crane model"
+    },
+    {
+      "id": 6,
+      "name": "Mechanical Engineering and workshop",
+      "role": "Workshop / practical mission",
+      "position_m": {
+        "x": -105,
+        "y": 0,
+        "z": 155
+      },
+      "visual_assets": "Workbenches, machine models, workshop equipment"
+    },
+    {
+      "id": 7,
+      "name": "AI and Data Science",
+      "role": "Academic / technology mission",
+      "position_m": {
+        "x": 105,
+        "y": 0,
+        "z": 35
+      },
+      "visual_assets": "Computer lab, AI exhibit, data visualisation screens"
+    },
+    {
+      "id": 8,
+      "name": "Computer Science",
+      "role": "Academic / coding mission",
+      "position_m": {
+        "x": 105,
+        "y": 0,
+        "z": 70
+      },
+      "visual_assets": "Computer lab, server rack props, coding displays"
+    },
+    {
+      "id": 9,
+      "name": "Information Technology",
+      "role": "Academic / network mission",
+      "position_m": {
+        "x": 105,
+        "y": 0,
+        "z": 105
+      },
+      "visual_assets": "Computer lab, network racks, router props"
+    },
+    {
+      "id": 10,
+      "name": "Electronics and Communication",
+      "role": "Academic / signal mission",
+      "position_m": {
+        "x": 105,
+        "y": 0,
+        "z": 140
+      },
+      "visual_assets": "Antenna model, circuit boards, communication lab"
+    },
+    {
+      "id": 11,
+      "name": "Electrical and Electronics",
+      "role": "Academic / power mission",
+      "position_m": {
+        "x": 105,
+        "y": 0,
+        "z": 175
+      },
+      "visual_assets": "Electrical panels, motor display, safety signs"
+    },
+    {
+      "id": 12,
+      "name": "Boys' hostel",
+      "role": "Residential / character hub",
+      "position_m": {
+        "x": -120,
+        "y": 0,
+        "z": 205
+      },
+      "visual_assets": "Hostel rooms, common room, courtyard"
+    },
+    {
+      "id": 13,
+      "name": "Hostel mess",
+      "role": "Food / social hub",
+      "position_m": {
+        "x": -35,
+        "y": 0,
+        "z": 205
+      },
+      "visual_assets": "Serving counter, tables, kitchen access"
+    },
+    {
+      "id": 14,
+      "name": "Canteen",
+      "role": "Social hub / side quests",
+      "position_m": {
+        "x": 0,
+        "y": 0,
+        "z": 145
+      },
+      "visual_assets": "Counter, outdoor tables, shaded seating"
+    },
+    {
+      "id": 15,
+      "name": "Auditorium",
+      "role": "Event / story mission",
+      "position_m": {
+        "x": 65,
+        "y": 0,
+        "z": 205
+      },
+      "visual_assets": "Stage, seating, backstage corridor"
+    },
+    {
+      "id": 16,
+      "name": "Playground",
+      "role": "Outdoor mission / event",
+      "position_m": {
+        "x": 155,
+        "y": 0,
+        "z": 205
+      },
+      "visual_assets": "Field markings, goal posts, benches"
+    },
+    {
+      "id": 17,
+      "name": "Day-scholar bus parking",
+      "role": "Transport / optional start point",
+      "position_m": {
+        "x": 145,
+        "y": 0,
+        "z": 0
+      },
+      "visual_assets": "Bus bays, pedestrian crossing, shelter"
+    }
+  ],
+  "connections": [
+    {
+      "from": 1,
+      "to": 2,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 1,
+      "to": 3,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 1,
+      "to": 7,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 1,
+      "to": 17,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 2,
+      "to": 4,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 2,
+      "to": 5,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 2,
+      "to": 6,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 2,
+      "to": 7,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 2,
+      "to": 8,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 2,
+      "to": 9,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 2,
+      "to": 10,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 2,
+      "to": 11,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 2,
+      "to": 14,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 3,
+      "to": 4,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 4,
+      "to": 5,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 5,
+      "to": 6,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 6,
+      "to": 12,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 12,
+      "to": 13,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 13,
+      "to": 14,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 14,
+      "to": 15,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 14,
+      "to": 11,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 11,
+      "to": 10,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 10,
+      "to": 9,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 9,
+      "to": 8,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 8,
+      "to": 7,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 15,
+      "to": 16,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 17,
+      "to": 7,
+      "type": "intended walkable connection"
+    },
+    {
+      "from": 17,
+      "to": 11,
+      "type": "intended walkable connection"
+    }
+  ],
+  "design_rules": [
+    "Keep all 17 locations connected to the pedestrian network.",
+    "Use the administration clock tower as the main orientation landmark.",
+    "Separate vehicle lanes from primary pedestrian paths.",
+    "Use the same building IDs in assets, scenes and mission data."
+  ]
+}

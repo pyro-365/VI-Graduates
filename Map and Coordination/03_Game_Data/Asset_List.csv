@@ -1,0 +1,19 @@
+Category,Asset,Quantity,Priority,Notes
+Environment,Terrain and campus ground,1,Essential,Walkable surface and landscape base
+Environment,"Roads, sidewalks and crossings",1 set,Essential,Separate pedestrian and vehicle areas
+Architecture,Campus buildings,17,Essential,Use the master building IDs
+Architecture,Administration clock tower,1,Essential,Primary orientation landmark
+Nature,"Trees, shrubs, grass and flower beds",Reusable set,Essential,Use reusable prefabs / instancing
+Lighting,"Sky, daylight, ambient and night lights",1 set,Essential,Begin with warm daylight
+Props,"Gate, security cabin and barrier",1 set,Essential,Main entrance
+Props,Outdoor canteen tables and chairs,1 set,Essential,Social hub
+Props,"Computers, monitors and server racks",Reusable set,Essential,"AI&DS, CSE and IT"
+Props,Antenna and circuit-board props,1 set,Essential,ECE
+Props,Electrical panels and motor display,1 set,Essential,EEE; decorative safe props
+Props,Crane model and survey equipment,1 set,Essential,Civil
+Props,Workshop machines and benches,1 set,Essential,Mechanical
+Vehicles,College buses,5–8,Optional,Static vehicles first
+Sports,"Field markings, goal posts and benches",1 set,Essential,Playground
+UI,"Dialogue, objectives, journal, minimap and pause",1 set,Essential,Player interface
+Audio,"Ambience, footsteps and UI sounds",1 set,Recommended,Original or licensed audio
+Characters,"Player, students, faculty and security",Starter set,Essential,Fictional characters

@@ -1,0 +1,18 @@
+ID,Building,Visual identity / props,Gameplay hook
+1,Main gate and security,"Gate, security cabin, barrier, pedestrian crossing",Entry / player spawn
+2,Administration and clock tower,"Clock tower, reception, offices, central plaza",Central landmark / story hub
+3,Science and Humanities,"Classrooms, lecture hall, science lab props",Academic block
+4,Library,"Bookshelves, reading desks, notice board, archive",Study / clue location
+5,Civil Engineering,"Survey tripod, civil models, crane model",Academic / practical mission
+6,Mechanical Engineering and workshop,"Workbenches, machine models, workshop equipment",Workshop / practical mission
+7,AI and Data Science,"Computer lab, AI exhibit, data visualisation screens",Academic / technology mission
+8,Computer Science,"Computer lab, server rack props, coding displays",Academic / coding mission
+9,Information Technology,"Computer lab, network racks, router props",Academic / network mission
+10,Electronics and Communication,"Antenna model, circuit boards, communication lab",Academic / signal mission
+11,Electrical and Electronics,"Electrical panels, motor display, safety signs",Academic / power mission
+12,Boys' hostel,"Hostel rooms, common room, courtyard",Residential / character hub
+13,Hostel mess,"Serving counter, tables, kitchen access",Food / social hub
+14,Canteen,"Counter, outdoor tables, shaded seating",Social hub / side quests
+15,Auditorium,"Stage, seating, backstage corridor",Event / story mission
+16,Playground,"Field markings, goal posts, benches",Outdoor mission / event
+17,Day-scholar bus parking,"Bus bays, pedestrian crossing, shelter",Transport / optional start point
