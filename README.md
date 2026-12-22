@@ -2,8 +2,6 @@
 
 A browser-based 3D college adventure game built with **Three.js**, telling a four-year engineering college story by **Pegan Kanish P** and **Krishnan S**.
 
-**Play link:** `[Add your GitHub Pages URL here, e.g. https://<username>.github.io/<repo>/]`
-
 ---
 
 ## Story Summary
