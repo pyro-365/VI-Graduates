@@ -1,0 +1,16 @@
+Character GLB Models & Animation Library — CC0 1.0 Universal (Public Domain)
+
+- man_casual.glb, man_casual2.glb, man_suit.glb:
+  Quaternius "Ultimate Modular Men" (CC0 1.0)
+  Source mirror: https://github.com/trebeljahr/quaternius-showcase
+
+- woman_casual.glb, woman_suit.glb, woman_adventurer.glb:
+  Quaternius "Ultimate Modular Women" (CC0 1.0)
+  Source mirror: https://github.com/trebeljahr/quaternius-showcase
+
+- AnimationLibrary.glb:
+  Quaternius "Universal Animation Library" (CC0 1.0)
+  Contains Idle_Loop, Walk_Loop, Sprint_Loop, Idle_Talking_Loop, Sitting_Idle_Loop.
+  Source mirror: https://github.com/pmndrs/ecctrl
+
+All files are stored locally under ./assets/models/ and loaded via relative paths.
